@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><em>Rhizopus oligosporus</em> — Edukasi Biologi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red-deep: #8B0000;
+            --red-primary: #C62828;
+            --red-light: #EF5350;
+            --red-pale: #FFCDD2;
+            --white: #FFFFFF;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-200: #EEEEEE;
+            --gray-300: #E0E0E0;
+            --gray-400: #BDBDBD;
+            --gray-500: #9E9E9E;
+            --gray-600: #757575;
+            --gray-700: #616161;
+            --gray-800: #424242;
+            --gray-900: #212121;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.15);
+            --shadow-red: 0 8px 32px rgba(198, 40, 40, 0.25);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Nama ilmiah selalu italic */
+        .sci { font-style: italic; }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1rem 2rem; transition: all 0.4s ease; backdrop-filter: blur(0px);
+        }
+        nav.scrolled {
+            background: rgba(139, 0, 0, 0.92); backdrop-filter: blur(16px);
+            padding: 0.7rem 2rem; box-shadow: 0 2px 24px rgba(0,0,0,0.2);
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav .nav-logo {
+            font-family: 'Playfair Display', serif; font-weight: 700;
+            font-size: 1.3rem; color: var(--white); text-decoration: none; letter-spacing: 0.5px;
+        }
+        nav .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        nav .nav-links a {
+            color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem;
+            font-weight: 500; transition: color 0.3s; position: relative;
+        }
+        nav .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
+            height: 2px; background: var(--white); transition: width 0.3s ease;
+        }
+        nav .nav-links a:hover { color: var(--white); }
+        nav .nav-links a:hover::after { width: 100%; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .hamburger span { width: 26px; height: 2.5px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(160deg, #5B0000 0%, var(--red-deep) 25%, var(--red-primary) 55%, #D32F2F 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -40%; right: -20%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+            border-radius: 50%; animation: heroFloat 12s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -15%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+            border-radius: 50%; animation: heroFloat 10s ease-in-out infinite reverse;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.08); }
+        }
+
+        .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .hero-particles .dot {
+            position: absolute; width: 4px; height: 4px;
+            background: rgba(255,255,255,0.15); border-radius: 50%;
+            animation: particleDrift linear infinite;
+        }
+        @keyframes particleDrift {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; } 90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .hero-content { position: relative; z-index: 2; animation: fadeSlideUp 1.2s ease-out; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.45rem 1.2rem; border-radius: 50px;
+            font-size: 0.8rem; color: rgba(255,255,255,0.9); margin-bottom: 1.8rem;
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge i { font-size: 0.7rem; }
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-weight: 900;
+            font-size: clamp(2.8rem, 7vw, 5.5rem); color: var(--white);
+            line-height: 1.1; margin-bottom: 1rem; letter-spacing: -1px;
+        }
+        .hero h1 em { font-style: italic; color: var(--red-pale); }
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem); color: rgba(255,255,255,0.8);
+            font-weight: 300; max-width: 550px; margin: 0 auto 2.5rem;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: var(--white); color: var(--red-deep);
+            padding: 0.85rem 2rem; border-radius: 50px; font-weight: 600;
+            font-size: 0.95rem; text-decoration: none; transition: all 0.35s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        .hero-cta i { transition: transform 0.3s; }
+        .hero-cta:hover i { transform: translateX(4px); }
+        .hero-scroll {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            z-index: 2; animation: bounceScroll 2s ease-in-out infinite;
+        }
+        .hero-scroll i { color: rgba(255,255,255,0.5); font-size: 1.4rem; }
+        @keyframes bounceScroll {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION UMUM ===== */
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--red-primary); margin-bottom: 0.7rem;
+        }
+        .section-label::before {
+            content: ''; width: 28px; height: 2px;
+            background: var(--red-primary); border-radius: 2px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif; font-weight: 700;
+            font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--gray-900);
+            margin-bottom: 1rem; line-height: 1.2;
+        }
+        .section-desc { color: var(--gray-600); font-size: 1rem; max-width: 600px; margin-bottom: 3rem; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* ===== GAMBAR ===== */
+        .gambar-section { background: var(--white); }
+        .gambar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .gambar-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); cursor: pointer; aspect-ratio: 4/3; }
+        .gambar-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .gambar-card:hover img { transform: scale(1.12); }
+        .gambar-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.4s ease; }
+        .gambar-card:hover .overlay { opacity: 1; }
+        .gambar-card .overlay span { color: var(--white); font-size: 0.9rem; font-weight: 500; }
+        .gambar-caption { text-align: center; margin-top: 1.5rem; color: var(--gray-500); font-size: 0.9rem; font-style: italic; }
+
+        /* ===== KLASIFIKASI ===== */
+        .klasifikasi-section { background: var(--gray-100); }
+        .klasifikasi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .flip-card { perspective: 1000px; height: 155px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+        .flip-card-front { background: var(--white); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); transition: box-shadow 0.3s; }
+        .flip-card:hover .flip-card-front { box-shadow: var(--shadow-md); }
+        .flip-card-front .card-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--red-pale), #FFEBEE); display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem; color: var(--red-primary); font-size: 1.1rem; }
+        .flip-card-front .card-label { font-size: 0.78rem; color: var(--gray-500); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+        .flip-card-front .card-hint { font-size: 0.68rem; color: var(--gray-400); margin-top: 0.3rem; }
+        .flip-card-back { background: linear-gradient(135deg, var(--red-deep), var(--red-primary)); transform: rotateY(180deg); color: var(--white); }
+        .flip-card-back .back-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.75; margin-bottom: 0.3rem; }
+        .flip-card-back .back-value { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+        .flip-card-back .back-hint { font-size: 0.65rem; opacity: 0.5; margin-top: 0.5rem; }
+
+        /* ===== DESKRIPSI ===== */
+        .deskripsi-section { background: var(--white); }
+        .deskripsi-content { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .desc-block { background: var(--gray-50); border-radius: var(--radius-md); padding: 1.8rem 2rem; border-left: 4px solid var(--red-primary); transition: all 0.35s ease; }
+        .desc-block:hover { transform: translateX(6px); box-shadow: var(--shadow-md); border-left-color: var(--red-light); }
+        .desc-block h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; color: var(--gray-900); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; }
+        .desc-block h3 i { color: var(--red-primary); font-size: 1rem; }
+        .desc-block p { color: var(--gray-600); font-size: 0.93rem; line-height: 1.8; }
+
+        /* ===== STRUKTUR JAMUR ===== */
+        .struktur-section { background: var(--gray-100); }
+        .struktur-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .diagram-container { position: relative; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 2rem; min-height: 450px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .diagram-container::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(198,40,40,0.03) 0%, transparent 60%); pointer-events: none; }
+        .fungus-svg { width: 100%; max-width: 380px; height: auto; }
+        .fungus-svg .part { cursor: pointer; transition: all 0.3s ease; }
+        .fungus-svg .part:hover { filter: drop-shadow(0 0 8px rgba(198, 40, 40, 0.5)); }
+        .fungus-svg .label-dot { fill: var(--red-primary); filter: drop-shadow(0 0 4px rgba(198,40,40,0.3)); cursor: pointer; transition: r 0.3s ease; }
+        .fungus-svg .label-dot:hover { r: 7; }
+        .fungus-svg .label-line { stroke: var(--red-primary); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.6; }
+        .fungus-svg .label-text { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; fill: var(--gray-800); cursor: pointer; }
+        .fungus-svg .label-text-bg { fill: var(--white); rx: 4; ry: 4; opacity: 0.85; }
+
+        .tooltip-box { position: fixed; z-index: 2000; background: var(--gray-900); color: var(--white); padding: 0.85rem 1.2rem; border-radius: var(--radius-sm); font-size: 0.82rem; max-width: 260px; line-height: 1.6; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: var(--shadow-xl); }
+        .tooltip-box.active { opacity: 1; transform: translateY(0); }
+        .tooltip-box::before { content: ''; position: absolute; top: -6px; left: 20px; width: 12px; height: 12px; background: var(--gray-900); transform: rotate(45deg); }
+
+        .label-list { display: flex; flex-direction: column; gap: 0.8rem; }
+        .label-item { display: flex; align-items: center; gap: 1rem; background: var(--white); border-radius: var(--radius-sm); padding: 1rem 1.2rem; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent; }
+        .label-item:hover, .label-item.active { border-color: var(--red-primary); box-shadow: var(--shadow-red); transform: translateX(-4px); }
+        .label-item .dot-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--red-primary); flex-shrink: 0; transition: all 0.3s; }
+        .label-item:hover .dot-indicator, .label-item.active .dot-indicator { box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.15); }
+        .label-item .label-name { font-weight: 600; font-size: 0.95rem; color: var(--gray-800); }
+        .label-item .label-desc { font-size: 0.78rem; color: var(--gray-500); margin-top: 0.15rem; }
+
+        /* ===== PERBESARAN ===== */
+        .perbesaran-section { background: var(--white); padding: 5rem 2rem; }
+        .perbesaran-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .perbesaran-image-box { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; }
+        .perbesaran-image-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .perbesaran-image-box:hover img { transform: scale(1.06); }
+        .perbesaran-image-box .img-badge { position: absolute; top: 1rem; right: 1rem; background: rgba(139, 0, 0, 0.88); backdrop-filter: blur(8px); color: var(--white); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+        .perbesaran-image-box .img-badge i { font-size: 0.7rem; }
+        .perbesaran-info-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+        .perbesaran-badge { display: inline-flex; align-items: center; gap: 0.7rem; background: linear-gradient(135deg, var(--red-deep), var(--red-primary)); color: var(--white); padding: 1rem 2.2rem; border-radius: var(--radius-xl); font-size: 1.4rem; font-weight: 700; box-shadow: var(--shadow-red); position: relative; overflow: hidden; align-self: flex-start; }
+        .perbesaran-badge::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%); animation: shimmerBadge 3s ease-in-out infinite; }
+        @keyframes shimmerBadge { 0% { transform: translateX(-100%) rotate(0); } 100% { transform: translateX(100%) rotate(0); } }
+        .perbesaran-badge i { font-size: 1.5rem; }
+        .perbesaran-detail-cards { display: flex; flex-direction: column; gap: 0.8rem; }
+        .perb-detail-card { display: flex; align-items: center; gap: 1rem; background: var(--gray-50); border-radius: var(--radius-sm); padding: 0.9rem 1.2rem; border: 1px solid var(--gray-200); transition: all 0.3s; }
+        .perb-detail-card:hover { border-color: var(--red-pale); box-shadow: var(--shadow-sm); }
+        .perb-detail-card .pdc-icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--red-pale), #FFEBEE); display: flex; align-items: center; justify-content: center; color: var(--red-primary); font-size: 0.9rem; flex-shrink: 0; }
+        .perb-detail-card .pdc-text .pdc-label { font-size: 0.72rem; color: var(--gray-500); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+        .perb-detail-card .pdc-text .pdc-value { font-size: 0.95rem; font-weight: 600; color: var(--gray-800); }
+
+        /* ===== IDENTITAS ===== */
+        .identitas-section { background: linear-gradient(160deg, var(--gray-100) 0%, var(--gray-50) 100%); }
+        .identitas-card { background: var(--white); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-md); max-width: 580px; margin: 0 auto; text-align: center; position: relative; overflow: hidden; }
+        .identitas-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--red-primary), var(--red-light), var(--red-primary)); background-size: 200% 100%; animation: gradientSlide 3s ease infinite; }
+        @keyframes gradientSlide { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+        .identitas-card .id-icon { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--red-pale), #FFEBEE); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; color: var(--red-primary); font-size: 1.4rem; }
+        .identitas-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; color: var(--gray-900); margin-bottom: 0.4rem; }
+        .identitas-card .id-sub { color: var(--gray-500); font-size: 0.9rem; margin-bottom: 1.8rem; }
+        .identitas-details { display: flex; flex-direction: column; gap: 0.7rem; }
+        .id-row { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 1rem; background: var(--gray-50); border-radius: var(--radius-sm); font-size: 0.9rem; }
+        .id-row .id-key { color: var(--gray-500); font-weight: 500; }
+        .id-row .id-val { color: var(--gray-800); font-weight: 600; }
+
+        .members-section { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-200); }
+        .members-section h4 { font-size: 0.82rem; color: var(--gray-500); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem; }
+        .members-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+        .member-chip { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--gray-50), var(--white)); border: 1px solid var(--gray-200); padding: 0.55rem 1.1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500; color: var(--gray-700); transition: all 0.3s ease; cursor: default; }
+        .member-chip:hover { border-color: var(--red-primary); background: linear-gradient(135deg, #FFEBEE, var(--white)); color: var(--red-deep); box-shadow: 0 2px 12px rgba(198, 40, 40, 0.12); transform: translateY(-2px); }
+        .member-chip .chip-avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--red-primary), var(--red-light)); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--gray-900); color: rgba(255,255,255,0.7); padding: 3rem 2rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+        .footer-col h4 { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--white); font-size: 1.1rem; margin-bottom: 1rem; }
+        .footer-col p { font-size: 0.85rem; line-height: 1.8; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+        .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+        .footer-col ul li a:hover { color: var(--red-light); }
+        .footer-col .contact-item { display: flex; align-items: center; gap: 0.7rem; font-size: 0.85rem; margin-bottom: 0.6rem; }
+        .footer-col .contact-item i { color: var(--red-light); width: 18px; text-align: center; }
+        .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+        .footer-bottom .back-top { color: rgba(255,255,255,0.5); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color 0.3s; }
+        .footer-bottom .back-top:hover { color: var(--red-light); }
+
+        /* ===== TOAST ===== */
+        .toast-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.5rem; }
+        .toast { background: var(--gray-900); color: var(--white); padding: 0.8rem 1.4rem; border-radius: var(--radius-sm); font-size: 0.85rem; box-shadow: var(--shadow-xl); animation: toastIn 0.4s ease, toastOut 0.4s ease 2.5s forwards; display: flex; align-items: center; gap: 0.5rem; }
+        .toast i { color: var(--red-light); }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu { position: fixed; inset: 0; background: rgba(91, 0, 0, 0.97); backdrop-filter: blur(20px); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        .mobile-menu a { color: var(--white); text-decoration: none; font-size: 1.4rem; font-family: 'Playfair Display', serif; font-weight: 700; transition: color 0.3s; }
+        .mobile-menu a:hover { color: var(--red-pale); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .struktur-wrapper, .perbesaran-wrapper { grid-template-columns: 1fr; }
+            .klasifikasi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+            .flip-card { height: 140px; }
+            .footer-inner { grid-template-columns: 1fr; text-align: center; }
+            .footer-col .contact-item { justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
+            .identitas-card { padding: 2rem 1.5rem; }
+            .desc-block { padding: 1.3rem 1.2rem; }
+            .members-grid { gap: 0.5rem; }
+        }
+        @media (max-width: 480px) {
+            section { padding: 3.5rem 1.2rem; }
+            .klasifikasi-grid { grid-template-columns: repeat(2, 1fr); }
+            .gambar-grid { grid-template-columns: 1fr; }
+            .perbesaran-badge { font-size: 1.15rem; padding: 0.8rem 1.6rem; }
+            .member-chip { font-size: 0.75rem; padding: 0.45rem 0.9rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar" aria-label="Navigasi utama">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo"><i class="fas fa-microscope" style="margin-right:6px;font-size:0.9em;"></i><em class="sci">Rhizopus</em></a>
+            <ul class="nav-links">
+                <li><a href="#gambar">Gambar</a></li>
+                <li><a href="#klasifikasi">Klasifikasi</a></li>
+                <li><a href="#deskripsi">Deskripsi</a></li>
+                <li><a href="#struktur">Struktur</a></li>
+                <li><a href="#perbesaran">Perbesaran</a></li>
+                <li><a href="#identitas">Identitas</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#gambar">Gambar</a><a href="#klasifikasi">Klasifikasi</a><a href="#deskripsi">Deskripsi</a>
+        <a href="#struktur">Struktur</a><a href="#perbesaran">Perbesaran</a><a href="#identitas">Identitas</a><a href="#kontak">Kontak</a>
+    </div>
+
+    <header class="hero" id="hero">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-flask"></i> Mikrobiologi</div>
+            <h1><em class="sci">Rhizopus</em><br><em class="sci">oligosporus</em></h1>
+            <p class="subtitle">Jenis Jamur dan Struktur Mikroskopisnya  Eksplorasi dunia mikroba melalui lensa mikroskop</p>
+            <a href="#gambar" class="hero-cta">Mulai Eksplorasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+    <section class="gambar-section" id="gambar">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Pengamatan</span>
+                <h2 class="section-title">Visualisasi Mikroskopis</h2>
+                <p class="section-desc">Tampilan jamur <em class="sci">Rhizopus oligosporus</em> yang diamati secara makroskopis dan melalui mikroskop.</p>
+            </div>
+            <div class="gambar-grid reveal" style="transition-delay:0.2s;">
+                <div class="gambar-card">
+                    <img src="https://64.media.tumblr.com/5a4b99e4f924c1d10106596114f013be/8f0439e33d0d8591-aa/s2048x3072/4132574b2099e045fd1598420a224fc45cb0988a.jpg" alt="Tampilan makroskopis" loading="lazy">
+                    <div class="overlay"><span><i class="fas fa-search-plus" style="margin-right:6px;"></i>Tampilan Makroskopis</span></div>
+                </div>
+                <div class="gambar-card">
+                    <img src="https://64.media.tumblr.com/86d5c3108fba52bfb1af0162188be82b/d31918b54f1afdef-41/s2048x3072/60c1a7324f088e1465fc1c6afca1fb4eae389e1b.jpg" alt="Pengamatan mikroskop" loading="lazy">
+                    <div class="overlay"><span><i class="fas fa-microscope" style="margin-right:6px;"></i>Via Mikroskop</span></div>
+                </div>
+                <div class="gambar-card">
+                    <img src="https://64.media.tumblr.com/9c8b7b8c6020f356316b479e726426ed/8f0439e33d0d8591-a1/s2048x3072/718e65d14f0ad35b75b3aec95541f695083d07c4.jpg" alt="Detail spora" loading="lazy">
+                    <div class="overlay"><span><i class="fas fa-circle-nodes" style="margin-right:6px;"></i>Detail Spora</span></div>
+                </div>
+            </div>
+            <p class="gambar-caption reveal" style="transition-delay:0.4s;">Pengamatan menggunakan mikroskop <em class="sci">Rhizopus oligosporus</em> pada medium pertumbuhan (Potato Dextrose Agar) </p>
+        </div>
+    </section>
+
+    <section class="klasifikasi-section" id="klasifikasi">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Taksonomi</span>
+                <h2 class="section-title">Klasifikasi Ilmiah</h2>
+                <p class="section-desc">Klik setiap kartu untuk melihat informasi klasifikasi lengkap.</p>
+            </div>
+            <div class="klasifikasi-grid reveal" style="transition-delay:0.2s;" id="klasifikasiGrid"></div>
+        </div>
+    </section>
+
+    <section class="deskripsi-section" id="deskripsi">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Informasi</span>
+                <h2 class="section-title">Deskripsi Lengkap</h2>
+                <p class="section-desc">Mengenai sifat, habitat, pertumbuhan, serta ciri-ciri <em class="sci">Rhizopus oligosporus</em>.</p>
+            </div>
+            <div class="deskripsi-content">
+                <div class="desc-block reveal-left" style="transition-delay:0.1s;">
+                    <h3><i class="fas fa-leaf"></i> Sifat Saprofit</h3>
+                    <p><em class="sci">Rhizopus oligosporus</em> merupakan jamur saprofit yang memperoleh nutrisinya dari bahan organik mati. Jamur ini mengeluarkan enzim ekstraseluler seperti amilase, protease, dan lipase yang berperan dalam mengurai substrat organik menjadi senyawa sederhana yang dapat diserap oleh hifa. Kemampuan saprofit ini menjadikannya sangat penting dalam proses fermentasi, terutama pada pembuatan tempe dari kedelai.</p>
+                </div>
+                <div class="desc-block reveal-left" style="transition-delay:0.25s;">
+                    <h3><i class="fas fa-globe-asia"></i> Habitat</h3>
+                    <p>Habitat alami <em class="sci">Rhizopus oligosporus</em> meliputi tanah, udara, serta sisa-sisa tumbuhan yang membusuk. Jamur ini banyak ditemukan di daerah tropis dan subtropis dengan kelembaban tinggi. Dalam konteks aplikasi, habitat buatannya adalah medium fermentasi seperti kedelai yang telah direbus dan dikukus, di mana suhu optimum pertumbuhannya berkisar antara 30–37 derajat Celcius.</p>
+                </div>
+                <div class="desc-block reveal-left" style="transition-delay:0.4s;">
+                    <h3><i class="fas fa-seedling"></i> Pertumbuhan</h3>
+                    <p>Pertumbuhan <em class="sci">Rhizopus oligosporus</em> berlangsung sangat cepat, mampu menutupi permukaan substrat dalam waktu 36–48 jam. Pertumbuhan dimulai dari perkecambahan spora yang membentuk hifa, kemudian berkembang menjadi miselium padat berwarna putih. Hifa vegetatif tumbuh menjalar di atas dan di dalam substrat, sementara hifa udara (sporangiofor) tumbuh tegak ke atas untuk pembentukan spora.</p>
+                </div>
+                <div class="desc-block reveal-left" style="transition-delay:0.55s;">
+                    <h3><i class="fas fa-eye"></i> Ciri Makroskopis &amp; Mikroskopis</h3>
+                    <p>Secara makroskopis, koloni <em class="sci">Rhizopus oligosporus</em> berupa miselium putih lebat yang menutupi substrat dengan tekstur seperti kapas. Pada tahap akhir, permukaan terlihat sedikit keabu-abuan akibat sporulasi. Secara mikroskopis, terlihat hifa senositik (tidak bersekat) bercabang banyak, rhizoid yang menempel pada substrat, stolon penghubung, serta sporangiofor yang berakhir pada sporangium bulat berisi spora aseksual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="struktur-section" id="struktur">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Anatomi</span>
+                <h2 class="section-title">Struktur Jamur</h2>
+                <p class="section-desc">Arahkan kursor pada bagian diagram atau klik label untuk melihat penjelasan.</p>
+            </div>
+            <div class="struktur-wrapper">
+                <div class="diagram-container reveal-left" style="transition-delay:0.2s;">
+                    <svg class="fungus-svg" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="400" width="320" height="40" rx="8" fill="#D7CCC8" stroke="#BCAAA4" stroke-width="1"/>
+                        <text x="200" y="425" text-anchor="middle" font-family="Poppins" font-size="11" fill="#8D6E63" font-weight="500">Substrat kedelai (Tempe)</text>
+                        <g class="part" data-part="hifa">
+                            <path d="M100,400 Q90,380 120,360 Q150,340 130,320 Q110,300 140,280" stroke="#A1887F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M300,400 Q310,385 280,370 Q250,355 270,340" stroke="#A1887F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M140,280 Q160,260 150,240" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M130,320 Q160,310 180,300" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g class="part" data-part="hifa">
+                            <path d="M140,400 Q135,410 125,418" stroke="#8D6E63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M140,400 Q148,412 155,418" stroke="#8D6E63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M140,400 Q132,408 130,418" stroke="#8D6E63" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g class="part" data-part="hifa">
+                            <path d="M140,400 Q200,390 270,395 Q290,397 300,400" stroke="#BCAAA4" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 4"/>
+                        </g>
+                        <g class="part" data-part="sporangiofor">
+                            <line x1="140" y1="280" x2="140" y2="110" stroke="#8D6E63" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                        <g class="part" data-part="sel-kaki">
+                            <ellipse cx="140" cy="105" rx="8" ry="14" fill="#D7CCC8" stroke="#8D6E63" stroke-width="2"/>
+                        </g>
+                        <g class="part" data-part="sporangium">
+                            <circle cx="140" cy="65" r="40" fill="#EFEBE9" stroke="#8D6E63" stroke-width="2" opacity="0.9"/>
+                            <g class="part" data-part="spora">
+                                <circle cx="125" cy="50" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="140" cy="45" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="155" cy="50" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="120" cy="65" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="138" cy="62" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="160" cy="65" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="128" cy="80" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="148" cy="78" r="3" fill="#C62828" opacity="0.7"/>
+                                <circle cx="135" cy="72" r="2.5" fill="#D32F2F" opacity="0.6"/>
+                                <circle cx="150" cy="57" r="2.5" fill="#D32F2F" opacity="0.6"/>
+                            </g>
+                        </g>
+                        <g class="part" data-part="sporangiofor">
+                            <line x1="270" y1="340" x2="280" y2="180" stroke="#8D6E63" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                        <g class="part" data-part="sel-kaki">
+                            <ellipse cx="281" cy="175" rx="7" ry="12" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1.5"/>
+                        </g>
+                        <g class="part" data-part="sporangium">
+                            <circle cx="281" cy="140" r="34" fill="#EFEBE9" stroke="#8D6E63" stroke-width="1.5" opacity="0.85"/>
+                            <g class="part" data-part="spora">
+                                <circle cx="268" cy="128" r="2.5" fill="#C62828" opacity="0.6"/>
+                                <circle cx="281" cy="122" r="2.5" fill="#C62828" opacity="0.6"/>
+                                <circle cx="294" cy="128" r="2.5" fill="#C62828" opacity="0.6"/>
+                                <circle cx="272" cy="142" r="2.5" fill="#C62828" opacity="0.6"/>
+                                <circle cx="290" cy="145" r="2.5" fill="#C62828" opacity="0.6"/>
+                                <circle cx="281" cy="152" r="2.5" fill="#C62828" opacity="0.6"/>
+                            </g>
+                        </g>
+                        <line class="label-line" x1="180" y1="50" x2="220" y2="35"/>
+                        <rect class="label-text-bg" x="222" y="23" width="86" height="22"/>
+                        <text class="label-text" x="230" y="39" data-tooltip="sporangium">Sporangium</text>
+                        <circle class="label-dot" cx="180" cy="50" r="4.5"/>
+                        <line class="label-line" x1="160" y1="65" x2="330" y2="70"/>
+                        <rect class="label-text-bg" x="332" y="58" width="58" height="22"/>
+                        <text class="label-text" x="338" y="74" data-tooltip="spora">Spora</text>
+                        <circle class="label-dot" cx="160" cy="65" r="4.5"/>
+                        <line class="label-line" x1="130" y1="190" x2="50" y2="185"/>
+                        <rect class="label-text-bg" x="0" y="173" width="48" height="22"/>
+                        <text class="label-text" x="2" y="189" data-tooltip="sporangiofor" style="font-size:11px;">Sporangiofor</text>
+                        <circle class="label-dot" cx="130" cy="190" r="4.5"/>
+                        <line class="label-line" x1="148" y1="105" x2="60" y2="120"/>
+                        <rect class="label-text-bg" x="6" y="108" width="52" height="22"/>
+                        <text class="label-text" x="10" y="124" data-tooltip="sel-kaki">Sel Kaki</text>
+                        <circle class="label-dot" cx="148" cy="105" r="4.5"/>
+                        <line class="label-line" x1="100" y1="340" x2="50" y2="310"/>
+                        <rect class="label-text-bg" x="16" y="298" width="34" height="22"/>
+                        <text class="label-text" x="20" y="314" data-tooltip="hifa">Hifa</text>
+                        <circle class="label-dot" cx="100" cy="340" r="4.5"/>
+                    </svg>
+                </div>
+                <div class="label-list reveal-right" style="transition-delay:0.3s;" id="labelList"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="perbesaran-section" id="perbesaran">
+        <div class="container">
+            <div class="reveal" style="text-align:center;margin-bottom:2.5rem;">
+                <span class="section-label">Spesifikasi</span>
+                <h2 class="section-title">Perbesaran Mikroskop</h2>
+                <p class="section-desc" style="margin:0.5rem auto 0;">Hasil pengamatan <em class="sci">Rhizopus oligosporus</em> pada perbesaran 400x.</p>
+            </div>
+            <div class="perbesaran-wrapper">
+                <div class="perbesaran-image-box reveal-left" style="transition-delay:0.15s;">
+                    <img src="https://64.media.tumblr.com/737550d901fa4d8b7f7bb12ced547326/cba196c8e2f276ec-91/s1280x1920/4af70bdfa726433f6c9150210b982198e11632c4.pnj" alt="Pengamatan 10x40" loading="lazy">
+                    <div class="img-badge"><i class="fas fa-camera"></i> 10 x 40</div>
+                </div>
+                <div class="perbesaran-info-panel reveal-right" style="transition-delay:0.25s;">
+                    <div class="perbesaran-badge"><i class="fas fa-search-plus"></i><span>10 x 40</span></div>
+                    <div class="perbesaran-detail-cards">
+                        <div class="perb-detail-card"><div class="pdc-icon"><i class="fas fa-eye"></i></div><div class="pdc-text"><div class="pdc-label">Lensa Okuler</div><div class="pdc-value">Perbesaran 10x</div></div></div>
+                        <div class="perb-detail-card"><div class="pdc-icon"><i class="fas fa-circle"></i></div><div class="pdc-text"><div class="pdc-label">Lensa Objektif</div><div class="pdc-value">Perbesaran 40x</div></div></div>
+                        <div class="perb-detail-card"><div class="pdc-icon"><i class="fas fa-calculator"></i></div><div class="pdc-text"><div class="pdc-label">Total Perbesaran</div><div class="pdc-value">400x</div></div></div>
+                        <div class="perb-detail-card"><div class="pdc-icon"><i class="fas fa-vial"></i></div><div class="pdc-text"><div class="pdc-label">Medium</div><div class="pdc-value">Kedelai fermentasi (Tempe)</div></div></div>
+                        <div class="perb-detail-card"><div class="pdc-icon"><i class="fas fa-palette"></i></div><div class="pdc-text"><div class="pdc-label">Pewarnaan</div><div class="pdc-value">Lactophenol cotton blue</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="identitas-section" id="identitas">
+        <div class="container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">Tim</span>
+                <h2 class="section-title" style="margin-bottom:2.5rem;">Identitas Kelompok</h2>
+            </div>
+            <div class="identitas-card reveal" style="transition-delay:0.2s;">
+                <div class="id-icon"><i class="fas fa-users"></i></div>
+                <h3>Kelompok 3</h3>
+                <p class="id-sub">Praktikum Mikrobiologi</p>
+                <div class="identitas-details">
+                    <div class="id-row"><span class="id-key">Mata Kuliah</span><span class="id-val">Mikrobiologi</span></div>
+                    <div class="id-row"><span class="id-key">Kelas</span><span class="id-val">Biologi A 2024</span></div>
+                    <div class="id-row"><span class="id-key">Subject</span><span class="id-val"><em class="sci">Rhizopus oligosporus</em></span></div>
+                    <div class="id-row"><span class="id-key">Tahun Ajaran</span><span class="id-val">2025/2026</span></div>
+                </div>
+                <div class="members-section">
+                    <h4>Anggota Kelompok</h4>
+                    <div class="members-grid">
+                        <div class="member-chip"><span class="chip-avatar">132</span> Teddy Indra Prasetya</div>
+                        <div class="member-chip"><span class="chip-avatar">099</span> Ariyan Syahda Marlena</div>
+                        <div class="member-chip"><span class="chip-avatar">096</span> Nindya Vebriyani</div>
+                        <div class="member-chip"><span class="chip-avatar">086</span> Jawda Enisa Rafeyfa</div>
+                        <div class="member-chip"><span class="chip-avatar">071</span> Qurrata A'yun Elsyam</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Website Edukasi Biologi</h4>
+                <p>Platform pembelajaran interaktif untuk memahami dunia mikrobiologi secara visual dan mendalam.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#hero"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Beranda</a></li>
+                    <li><a href="#gambar"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Gambar</a></li>
+                    <li><a href="#klasifikasi"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Klasifikasi</a></li>
+                    <li><a href="#deskripsi"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Deskripsi</a></li>
+                    <li><a href="#struktur"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Struktur</a></li>
+                    <li><a href="#perbesaran"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Perbesaran</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Person</h4>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>24030244132@mhs.unesa.ac.id</span></div>
+                <div class="contact-item"><i class="fas fa-phone"></i><span>+62 858-9567-6458</span></div>
+                <div class="contact-item"><i class="fab fa-whatsapp"></i><span>+62 858-9567-6458</span></div>
+                <div class="contact-item"><i class="fab fa-instagram"></i><span>@biologi.unesa</span></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Kelompok 3 Mikrobiologi — Biologi A 2024</span>
+            <a href="#hero" class="back-top"><i class="fas fa-arrow-up"></i> Kembali ke atas</a>
+        </div>
+    </footer>
+
+    <div class="tooltip-box" id="tooltip"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        /* ===== DATA KLASIFIKASI ===== */
+        const klasifikasiData = [
+            { label: 'Kingdom', value: 'Fungi', icon: 'fa-crown' },
+            { label: 'Divisi', value: 'Zygomycota', icon: 'fa-sitemap' },
+            { label: 'Kelas', value: 'Zygomycetes', icon: 'fa-layer-group' },
+            { label: 'Ordo', value: 'Mucorales', icon: 'fa-diagram-project' },
+            { label: 'Famili', value: 'Mucoraceae', icon: 'fa-people-roof' },
+            { label: 'Genus', value: '<em class="sci">Rhizopus</em>', icon: 'fa-tag' },
+            { label: 'Spesies', value: '<em class="sci">Rhizopus oligosporus</em>', icon: 'fa-dna' }
+        ];
+
+        /* ===== DATA STRUKTUR ===== */
+        const strukturData = [
+            { key: 'sporangium', name: 'Sporangium', desc: 'Struktur bulat di ujung sporangiofor yang berfungsi sebagai wadah pembentukan dan penyimpanan spora aseksual. Dinding sporangium akan pecah saat spora matang.' },
+            { key: 'spora', name: 'Spora', desc: 'Unit reproduksi aseksual berukuran sangat kecil yang dihasilkan dalam jumlah besar di dalam sporangium. Spora berbentuk bulat dan berwarna gelap, mudah tersebar oleh angin.' },
+            { key: 'sporangiofor', name: 'Sporangiofor', desc: 'Hifa udara yang tumbuh tegak ke atas, berfungsi sebagai penyangga sporangium. Struktur ini bercabang dari miselium dan dapat mencapai ketinggian beberapa sentimeter.' },
+            { key: 'sel-kaki', name: 'Sel Kaki (Columella)', desc: 'Struktur berbentuk kubah yang menonjol ke dalam sporangium dari ujung sporangiofor. Berfungsi sebagai penyangga internal dan membantu proses pelepasan spora.' },
+            { key: 'hifa', name: 'Hifa', desc: 'Filamen halus penyusun tubuh jamur yang bersifat senositik (tidak bersekat). Hifa vegetatif tumbuh di dalam substrat untuk menyerap nutrisi, sedangkan hifa udara tumbuh ke atas.' }
+        ];
+
+        /* ===== RENDER KLASIFIKASI ===== */
+        const klasifikasiGrid = document.getElementById('klasifikasiGrid');
+        klasifikasiData.forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.style.transitionDelay = `${i * 0.06}s`;
+            card.innerHTML = '<div class="flip-card-inner"><div class="flip-card-front"><div class="card-icon"><i class="fas ' + item.icon + '"></i></div><div class="card-label">' + item.label + '</div><div class="card-hint">Klik untuk lihat</div></div><div class="flip-card-back"><div class="back-label">' + item.label + '</div><div class="back-value">' + item.value + '</div><div class="back-hint">Klik untuk kembali</div></div></div>';
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            klasifikasiGrid.appendChild(card);
+        });
+
+        /* ===== RENDER LABEL STRUKTUR ===== */
+        const labelList = document.getElementById('labelList');
+        strukturData.forEach((item) => {
+            const el = document.createElement('div');
+            el.className = 'label-item';
+            el.dataset.part = item.key;
+            el.innerHTML = '<div class="dot-indicator"></div><div><div class="label-name">' + item.name + '</div><div class="label-desc">' + item.desc.substring(0, 55) + '...</div></div>';
+            el.addEventListener('mouseenter', () => { highlightPart(item.key); showTooltipStatic(item.desc, el); highlightLabelItem(item.key); });
+            el.addEventListener('mouseleave', () => { clearHighlight(); hideTooltip(); clearLabelItemHighlight(); });
+            el.addEventListener('click', () => { document.querySelectorAll('.label-item').forEach(l => l.classList.remove('active')); el.classList.add('active'); showToast(item.name + ' — ' + item.desc.substring(0, 80) + '...'); });
+            labelList.appendChild(el);
+        });
+
+        /* ===== TOOLTIP SVG ===== */
+        const tooltip = document.getElementById('tooltip');
+        function showTooltipAt(text, e) { tooltip.textContent = text; tooltip.classList.add('active'); moveTooltip(e); }
+        function showTooltipStatic(text, el) { tooltip.textContent = text; tooltip.classList.add('active'); const r = el.getBoundingClientRect(); tooltip.style.left = r.left + 'px'; tooltip.style.top = (r.top - tooltip.offsetHeight - 12) + 'px'; }
+        function moveTooltip(e) { tooltip.style.left = (e.clientX + 16) + 'px'; tooltip.style.top = (e.clientY - 60) + 'px'; }
+        function hideTooltip() { tooltip.classList.remove('active'); }
+
+        document.querySelectorAll('.label-text[data-tooltip]').forEach(t => {
+            const d = strukturData.find(x => x.key === t.dataset.tooltip); if (!d) return;
+            const enter = (e) => { showTooltipAt(d.desc, e); highlightPart(d.key); highlightLabelItem(d.key); };
+            const leave = () => { hideTooltip(); clearHighlight(); clearLabelItemHighlight(); };
+            t.addEventListener('mouseenter', enter); t.addEventListener('mousemove', moveTooltip); t.addEventListener('mouseleave', leave);
+            t.addEventListener('touchstart', (e) => { e.preventDefault(); enter(e.touches[0]); }); t.addEventListener('touchend', leave);
+        });
+        document.querySelectorAll('.label-dot').forEach((dot, i) => {
+            const ts = document.querySelectorAll('.label-text[data-tooltip]'); if (!ts[i]) return;
+            const d = strukturData.find(x => x.key === ts[i].dataset.tooltip); if (!d) return;
+            dot.addEventListener('mouseenter', (e) => { showTooltipAt(d.desc, e); highlightPart(d.key); highlightLabelItem(d.key); });
+            dot.addEventListener('mousemove', moveTooltip); dot.addEventListener('mouseleave', () => { hideTooltip(); clearHighlight(); clearLabelItemHighlight(); });
+        });
+        document.querySelectorAll('.fungus-svg .part').forEach(p => {
+            const d = strukturData.find(x => x.key === p.dataset.part); if (!d) return;
+            p.addEventListener('mouseenter', (e) => { showTooltipAt(d.desc, e); highlightPart(d.key); highlightLabelItem(d.key); });
+            p.addEventListener('mousemove', moveTooltip); p.addEventListener('mouseleave', () => { hideTooltip(); clearHighlight(); clearLabelItemHighlight(); });
+        });
+
+        /* ===== HIGHLIGHT SVG ===== */
+        function highlightPart(key) {
+            document.querySelectorAll('.fungus-svg .part[data-part="' + key + '"]').forEach(p => {
+                if (key === 'spora') p.querySelectorAll('circle').forEach(c => { c.setAttribute('r', parseFloat(c.getAttribute('r')) + 1.5); c.style.opacity = '1'; });
+                else if (key === 'sporangium') { const c = p.querySelector('circle'); if (c) { c.style.fill = '#FFCDD2'; c.style.stroke = '#C62828'; } }
+                else if (key === 'sporangiofor') p.querySelectorAll('line').forEach(l => { l.style.stroke = '#C62828'; l.style.strokeWidth = '5'; });
+                else if (key === 'sel-kaki') p.querySelectorAll('ellipse').forEach(e => { e.style.fill = '#FFCDD2'; e.style.stroke = '#C62828'; });
+                else if (key === 'hifa') p.querySelectorAll('path, line').forEach(h => { h.style.stroke = '#C62828'; h.style.strokeWidth = '4'; });
+            });
+        }
+        function clearHighlight() {
+            document.querySelectorAll('.fungus-svg .part').forEach(p => {
+                const k = p.dataset.part; if (!k) return;
+                if (k === 'spora') p.querySelectorAll('circle').forEach(c => { c.style.opacity = c.getAttribute('fill') === '#D32F2F' ? '0.6' : '0.7'; });
+                else if (k === 'sporangium') { const c = p.querySelector('circle'); if (c) { c.style.fill = '#EFEBE9'; c.style.stroke = '#8D6E63'; } }
+                else if (k === 'sporangiofor') p.querySelectorAll('line').forEach(l => { l.style.stroke = '#8D6E63'; l.style.strokeWidth = '3.5'; });
+                else if (k === 'sel-kaki') p.querySelectorAll('ellipse').forEach(e => { e.style.fill = '#D7CCC8'; e.style.stroke = '#8D6E63'; });
+                else if (k === 'hifa') p.querySelectorAll('path').forEach(h => { h.style.stroke = h.getAttribute('stroke-dasharray') ? '#BCAAA4' : '#A1887F'; h.style.strokeWidth = h.getAttribute('stroke-dasharray') ? '3' : '2.5'; });
+            });
+        }
+        function highlightLabelItem(key) { document.querySelectorAll('.label-item').forEach(e => { if (e.dataset.part === key) e.classList.add('active'); }); }
+        function clearLabelItemHighlight() { document.querySelectorAll('.label-item').forEach(e => e.classList.remove('active')); }
+
+        /* ===== TOAST ===== */
+        const toastContainer = document.getElementById('toastContainer');
+        function showToast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<i class="fas fa-info-circle"></i> ' + msg; toastContainer.appendChild(t); setTimeout(() => { if (t.parentNode) t.remove(); }, 3000); }
+
+        /* ===== HERO PARTICLES ===== */
+        const heroParticles = document.getElementById('heroParticles');
+        for (let i = 0; i < 30; i++) { const d = document.createElement('div'); d.className = 'dot'; d.style.left = Math.random() * 100 + '%'; d.style.animationDuration = (6 + Math.random() * 10) + 's'; d.style.animationDelay = Math.random() * 8 + 's'; d.style.width = d.style.height = (2 + Math.random() * 4) + 'px'; heroParticles.appendChild(d); }
+
+        /* ===== NAVBAR SCROLL ===== */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 80); }, { passive: true });
+
+        /* ===== HAMBURGER ===== */
+        const hamburger = document.getElementById('hamburger'), mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); mobileMenu.classList.toggle('active'); document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : ''; });
+        mobileMenu.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { hamburger.classList.remove('active'); mobileMenu.classList.remove('active'); document.body.style.overflow = ''; }); });
+
+        /* ===== SCROLL REVEAL ===== */
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+        /* ===== TOAST SELAMAT DATANG ===== */
+        setTimeout(() => { showToast('Selamat datang! Klik kartu klasifikasi dan diagram struktur untuk interaksi.'); }, 1800);
+    </script>
+</body>
+</html>
